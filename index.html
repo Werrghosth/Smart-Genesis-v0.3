@@ -1,0 +1,1423 @@
+<!DOCTYPE html>  <html lang="es">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>Smart Génesis - App Completa</title>  
+    <style>  
+        :root {  
+            --bg-color: #0f172a;  
+            --card-bg: #1e293b;  
+            --item-bg: #334155;  
+            --text-color: #f8fafc;  
+            --subtext-color: #94a3b8;  
+            --accent-color: #00d2c4;  
+            --accent-dark: #008080;  
+            --border-color: #475569;  
+        }  .light-theme {  
+        --bg-color: #f1f5f9;  
+        --card-bg: #ffffff;  
+        --item-bg: #e2e8f0;  
+        --text-color: #0f172a;  
+        --subtext-color: #64748b;  
+        --accent-color: #0d9488;  
+        --accent-dark: #0f766e;  
+        --border-color: #cbd5e1;  
+    }  
+
+    .danger-red-mode {  
+        --bg-color: #450a0a !important;  
+        --card-bg: #7f1d1d !important;  
+        --item-bg: #991b1b !important;  
+        --border-color: #dc2626 !important;  
+        --accent-color: #f87171 !important;  
+        --accent-dark: #ef4444 !important;  
+    }  
+
+    * {  
+        box-sizing: border-box;  
+        margin: 0;  
+        padding: 0;  
+        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;  
+        transition: background-color 0.3s, color 0.3s;  
+    }  
+
+    body {  
+        background-color: var(--bg-color);  
+        color: var(--text-color);  
+        display: flex;  
+        justify-content: center;  
+        align-items: center;  
+        min-height: 100vh;  
+        padding: 10px;  
+    }  
+
+    .phone-frame {  
+        width: 100%;  
+        max-width: 430px;  
+        height: 900px;  
+        background: var(--card-bg);  
+        border-radius: 40px;  
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);  
+        border: 8px solid var(--border-color);  
+        position: relative;  
+        overflow: hidden;  
+        display: flex;  
+        flex-direction: column;  
+    }  
+
+    .status-bar {  
+        height: 32px;  
+        background: var(--bg-color);  
+        display: flex;  
+        justify-content: space-between;  
+        align-items: center;  
+        padding: 0 20px;  
+        font-size: 12px;  
+        color: var(--subtext-color);  
+        font-weight: bold;  
+    }  
+
+    .screen {  
+        flex: 1;  
+        display: none;  
+        flex-direction: column;  
+        padding: 18px;  
+        overflow-y: auto;  
+    }  
+
+    .screen.active {  
+        display: flex;  
+    }  
+
+    #login-screen {  
+        justify-content: center;  
+        align-items: center;  
+        text-align: center;  
+        background: linear-gradient(135deg, var(--bg-color) 0%, #1e1b4b 100%);  
+    }  
+
+    .app-logo {  
+        width: 85px;  
+        height: 85px;  
+        background: linear-gradient(135deg, var(--accent-color), var(--accent-dark));  
+        border-radius: 22px;  
+        display: flex;  
+        justify-content: center;  
+        align-items: center;  
+        font-size: 40px;  
+        margin-bottom: 12px;  
+        box-shadow: 0 10px 20px rgba(0,210,196,0.3);  
+    }  
+
+    .login-title {  
+        font-size: 26px;  
+        font-weight: bold;  
+        color: var(--accent-color);  
+        margin-bottom: 4px;  
+    }  
+
+    .login-subtitle {  
+        font-size: 13px;  
+        color: var(--subtext-color);  
+        margin-bottom: 20px;  
+    }  
+
+    .input-group {  
+        width: 100%;  
+        margin-bottom: 12px;  
+        text-align: left;  
+    }  
+
+    .input-group label {  
+        display: block;  
+        font-size: 12px;  
+        color: var(--subtext-color);  
+        margin-bottom: 4px;  
+        font-weight: 600;  
+    }  
+
+    .input-group input, .input-group select, .input-group textarea {  
+        width: 100%;  
+        padding: 11px 14px;  
+        background: var(--item-bg);  
+        border: 1px solid var(--border-color);  
+        border-radius: 12px;  
+        color: var(--text-color);  
+        font-size: 14px;  
+        outline: none;  
+    }  
+
+    .btn-primary {  
+        width: 100%;  
+        padding: 12px;  
+        background: linear-gradient(90deg, var(--accent-color), var(--accent-dark));  
+        border: none;  
+        border-radius: 12px;  
+        color: #fff;  
+        font-weight: bold;  
+        font-size: 14px;  
+        cursor: pointer;  
+        margin-top: 8px;  
+    }  
+
+    .btn-disabled {  
+        background: #475569 !important;  
+        cursor: not-allowed !important;  
+        opacity: 0.7;  
+    }  
+
+    .error-msg {  
+        color: #ef4444;  
+        font-size: 13px;  
+        margin-top: 10px;  
+        display: none;  
+    }  
+
+    .dash-header {  
+        display: flex;  
+        justify-content: space-between;  
+        align-items: center;  
+        background: var(--item-bg);  
+        padding: 14px;  
+        border-radius: 16px;  
+        margin-bottom: 12px;  
+    }  
+
+    .user-info h4 {  
+        font-size: 15px;  
+        color: var(--text-color);  
+    }  
+
+    .user-info p {  
+        font-size: 11px;  
+        color: var(--accent-color);  
+        font-weight: 600;  
+    }  
+
+    .points-badge {  
+        background: rgba(245, 158, 11, 0.2);  
+        border: 1px solid #f59e0b;  
+        color: #fbbf24;  
+        padding: 6px 12px;  
+        border-radius: 20px;  
+        font-size: 12px;  
+        font-weight: bold;  
+    }  
+
+    .section-title {  
+        font-size: 14px;  
+        font-weight: bold;  
+        color: var(--subtext-color);  
+        margin: 12px 0 8px 0;  
+        display: flex;  
+        justify-content: space-between;  
+        align-items: center;  
+    }  
+
+    .grid-modules {  
+        display: grid;  
+        grid-template-columns: repeat(2, 1fr);  
+        gap: 10px;  
+    }  
+
+    .module-card {  
+        background: var(--item-bg);  
+        border-radius: 16px;  
+        padding: 12px;  
+        display: flex;  
+        flex-direction: column;  
+        align-items: center;  
+        justify-content: center;  
+        text-align: center;  
+        cursor: pointer;  
+        border: 1px solid rgba(255,255,255,0.05);  
+    }  
+
+    .module-icon {  
+        font-size: 26px;  
+        margin-bottom: 6px;  
+    }  
+
+    .module-name {  
+        font-size: 12px;  
+        font-weight: bold;  
+        color: var(--text-color);  
+    }  
+
+    .sos-btn {  
+        background: linear-gradient(90deg, #dc2626, #b91c1c);  
+        color: #fff;  
+        padding: 12px;  
+        border-radius: 14px;  
+        text-align: center;  
+        font-weight: bold;  
+        cursor: pointer;  
+        margin-top: 14px;  
+        display: flex;  
+        align-items: center;  
+        justify-content: center;  
+        gap: 8px;  
+        border: none;  
+        width: 100%;  
+    }  
+
+    .back-bar {  
+        display: flex;  
+        align-items: center;  
+        gap: 10px;  
+        margin-bottom: 12px;  
+    }  
+
+    .back-btn {  
+        background: var(--item-bg);  
+        border: none;  
+        color: var(--text-color);  
+        padding: 8px 12px;  
+        border-radius: 8px;  
+        cursor: pointer;  
+        font-weight: bold;  
+    }  
+
+    .app-item {  
+        display: flex;  
+        align-items: center;  
+        justify-content: space-between;  
+        background: var(--item-bg);  
+        padding: 10px 14px;  
+        border-radius: 12px;  
+        margin-bottom: 8px;  
+    }  
+
+    .reward-card {  
+        background: var(--item-bg);  
+        border-radius: 14px;  
+        padding: 12px;  
+        margin-bottom: 8px;  
+        display: flex;  
+        justify-content: space-between;  
+        align-items: center;  
+    }  
+
+    .feedback-box {  
+        background: rgba(239, 68, 68, 0.15);  
+        border: 1px solid #ef4444;  
+        color: #fca5a5;  
+        padding: 12px;  
+        border-radius: 12px;  
+        font-size: 13px;  
+        margin-bottom: 12px;  
+        text-align: center;  
+        font-weight: bold;  
+        line-height: 1.4;  
+    }  
+
+    .feedback-box.positive {  
+        background: rgba(34, 197, 94, 0.15);  
+        border: 1px solid #22c55e;  
+        color: #86efac;  
+    }  
+
+    .toggle-switch {  
+        position: relative;  
+        display: inline-block;  
+        width: 42px;  
+        height: 22px;  
+    }  
+
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }  
+
+    .slider {  
+        position: absolute;  
+        cursor: pointer;  
+        top: 0; left: 0; right: 0; bottom: 0;  
+        background-color: #64748b;  
+        transition: .3s;  
+        border-radius: 22px;  
+    }  
+
+    .slider:before {  
+        position: absolute;  
+        content: "";  
+        height: 16px; width: 16px;  
+        left: 3px; bottom: 3px;  
+        background-color: white;  
+        transition: .3s;  
+        border-radius: 50%;  
+    }  
+
+    input:checked + .slider { background-color: var(--accent-color); }  
+    input:checked + .slider:before { transform: translateX(20px); }  
+
+    .modal {  
+        display: none;  
+        position: absolute;  
+        top: 0; left: 0; width: 100%; height: 100%;  
+        background: rgba(0,0,0,0.85);  
+        z-index: 100;  
+        justify-content: center;  
+        align-items: center;  
+        padding: 20px;  
+    }  
+
+    .modal-content {  
+        background: var(--card-bg);  
+        padding: 20px;  
+        border-radius: 20px;  
+        width: 100%;  
+        border: 1px solid var(--accent-color);  
+        text-align: center;  
+    }  
+
+    @keyframes sosFlash {  
+        0% { background-color: #7f1d1d; }  
+        50% { background-color: #dc2626; }  
+        100% { background-color: #7f1d1d; }  
+    }  
+
+    .sos-active { animation: sosFlash 0.8s infinite; }  
+
+    .progress-bar-bg {  
+        width: 100%;  
+        background: rgba(255,255,255,0.1);  
+        height: 8px;  
+        border-radius: 4px;  
+        overflow: hidden;  
+        margin-top: 4px;  
+    }  
+
+    .progress-bar-fill {  
+        height: 100%;  
+        background: var(--accent-color);  
+        border-radius: 4px;  
+    }  
+
+    .chat-box {  
+        background: var(--item-bg);  
+        border-radius: 12px;  
+        padding: 10px;  
+        height: 200px;  
+        overflow-y: auto;  
+        display: flex;  
+        flex-direction: column;  
+        gap: 8px;  
+        margin-bottom: 10px;  
+    }  
+
+    .chat-msg {  
+        padding: 8px 12px;  
+        border-radius: 10px;  
+        font-size: 12px;  
+        max-width: 85%;  
+    }  
+
+    .chat-msg.user {  
+        background: var(--accent-color);  
+        color: #fff;  
+        align-self: flex-end;  
+    }  
+
+    .chat-msg.bot {  
+        background: var(--card-bg);  
+        color: var(--text-color);  
+        align-self: flex-start;  
+        border: 1px solid var(--border-color);  
+    }  
+
+    .grade-input {  
+        width: 60px;  
+        padding: 4px 6px;  
+        background: var(--card-bg);  
+        border: 1px solid var(--border-color);  
+        color: var(--text-color);  
+        border-radius: 6px;  
+        text-align: center;  
+        font-weight: bold;  
+    }  
+
+    .badge-diff {  
+        font-size: 10px;  
+        padding: 2px 6px;  
+        border-radius: 6px;  
+        font-weight: bold;  
+    }  
+
+    .diff-easy { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid #22c55e; }  
+    .diff-medium { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid #f59e0b; }  
+    .diff-hard { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444; }  
+</style>
+
+</head>  
+<body>  <div class="phone-frame" id="phone-container">  
+    <div class="status-bar">  
+        <span>9:41</span>  
+        <span id="app-header-title">Smart Génesis ⚡</span>  
+        <span>100% 🔋</span>  
+    </div>  <div id="login-screen" class="screen active">  
+    <div class="app-logo">📱</div>  
+    <div class="login-title">Smart Génesis</div>  
+    <div class="login-subtitle" id="txt-sub">Bienestar Digital y Control Inteligente</div>  
+
+    <div class="input-group">  
+        <label id="lbl-user">Usuario</label>  
+        <input type="text" id="username" placeholder="Luiscabezag">  
+    </div>  
+
+    <div class="input-group">  
+        <label id="lbl-pass">Contraseña</label>  
+        <input type="password" id="password" placeholder="luis12345">  
+    </div>  
+
+    <div class="input-group">  
+        <label>Género del Estudiante</label>  
+        <select id="user-gender">  
+            <option value="hombre">Hombre (Masculino)</option>  
+            <option value="mujer">Mujer (Femenino)</option>  
+        </select>  
+    </div>  
+
+    <button class="btn-primary" onclick="login()" id="btn-login">Iniciar Sesión</button>  
+    <div id="login-error" class="error-msg">⚠️ Usuario o contraseña incorrectos.</div>  
+</div>  
+
+<div id="main-screen" class="screen">  
+    <div class="dash-header">  
+        <div class="user-info">  
+            <h4 id="user-display">Hola, Estudiante 👋</h4>  
+            <p id="user-grade">Nivel: 12° Ciencia (Secundaria)</p>  
+        </div>  
+        <div class="points-badge">  
+            🪙 <span id="points-count">450</span> pts  
+        </div>  
+    </div>  
+
+    <div class="section-title">  
+        <span id="txt-mod-title">Módulos Principales</span>  
+        <span style="font-size: 11px; color: var(--accent-color);">100% Activo</span>  
+    </div>  
+
+    <div class="grid-modules">  
+        <div class="module-card" onclick="openScreen('block-screen')">  
+            <div class="module-icon">🔒</div>  
+            <div class="module-name" id="m-block">Bloqueo de Apps</div>  
+        </div>  
+
+        <div class="module-card" onclick="openScreen('goals-screen')">  
+            <div class="module-icon">🏆</div>  
+            <div class="module-name" id="m-goals">Metas e Insignias</div>  
+        </div>  
+
+        <div class="module-card" onclick="openScreen('history-screen')">  
+            <div class="module-icon">📊</div>  
+            <div class="module-name" id="m-hist">Historial de Uso</div>  
+        </div>  
+
+        <div class="module-card" onclick="openScreen('study-screen')">  
+            <div class="module-icon">📚</div>  
+            <div class="module-name" id="m-study">Modo Estudio (IA)</div>  
+        </div>  
+
+        <div class="module-card" onclick="openScreen('learning-screen')">  
+            <div class="module-icon">🧠</div>  
+            <div class="module-name" id="m-learn">Aprendizaje</div>  
+        </div>  
+
+        <div class="module-card" onclick="openScreen('tasks-screen')">  
+            <div class="module-icon">📝</div>  
+            <div class="module-name" id="m-tasks">Tareas Docentes</div>  
+        </div>  
+
+        <div class="module-card" onclick="openScreen('grades-screen')">  
+            <div class="module-icon">📈</div>  
+            <div class="module-name" id="m-grades">Calificaciones</div>  
+        </div>  
+
+        <div class="module-card" onclick="openScreen('teachers-screen')">  
+            <div class="module-icon">💬</div>  
+            <div class="module-name" id="m-chat">Mensaje a Profesor</div>  
+        </div>  
+
+        <div class="module-card" onclick="openScreen('schedule-screen')">  
+            <div class="module-icon">📅</div>  
+            <div class="module-name">Horario Escolar</div>  
+        </div>  
+
+        <div class="module-card" onclick="openScreen('food-screen')">  
+            <div class="module-icon">🥗</div>  
+            <div class="module-name">Comidas Saludables</div>  
+        </div>  
+
+        <div class="module-card" onclick="openScreen('redeem-screen')">  
+            <div class="module-icon">🎁</div>  
+            <div class="module-name" id="m-redeem">Canjear Premios</div>  
+        </div>  
+
+        <div class="module-card" onclick="openScreen('settings-screen')">  
+            <div class="module-icon">⚙️</div>  
+            <div class="module-name" id="m-settings">Ajustes</div>  
+        </div>  
+
+        <div class="module-card" style="grid-column: span 2;" onclick="openParentalModal()">  
+            <div class="module-icon">👨‍👩‍👧</div>  
+            <div class="module-name" id="m-parental">Modo Parental (Primaria)</div>  
+        </div>  
+    </div>  
+
+    <button class="sos-btn" onclick="triggerSOSAlert()">  
+        🚨 Modo Ayuda (Alerta de Emergencia)  
+    </button>  
+</div>  
+
+<div id="block-screen" class="screen">  
+    <div class="back-bar">  
+        <button class="back-btn" onclick="goMain()">← Volver</button>  
+        <h3>Bloqueo con Temporizador</h3>  
+    </div>  
+
+    <div style="background: var(--item-bg); padding: 14px; border-radius: 14px; text-align: center; margin-bottom: 12px;">  
+        <div style="font-size: 12px; color: var(--subtext-color);">Temporizador de Bloqueo Activo</div>  
+        <div id="timer-display" style="font-size: 32px; font-weight: bold; color: var(--accent-color); margin: 6px 0;">00:00:00</div>  
+        <button class="btn-primary" style="margin-top: 0; padding: 8px 14px;" onclick="toggleTimer()">Iniciar / Pausar Bloqueo</button>  
+    </div>  
+
+    <div class="input-group">  
+        <label>Límite Diario de Bloqueo (Máx 8 Horas)</label>  
+        <select id="lock-hours" onchange="resetTimer()">  
+            <option value="1">1 Hora</option>  
+            <option value="2">2 Horas</option>  
+            <option value="4" selected>4 Horas</option>  
+            <option value="8">8 Horas (Límite Máximo)</option>  
+        </select>  
+    </div>  
+
+    <div class="section-title">Selecciona Apps a Bloquear</div>  
+    <div class="app-item"><div class="app-info">🤖 Roblox</div><label class="toggle-switch"><input type="checkbox" checked><span class="slider"></span></label></div>  
+    <div class="app-item"><div class="app-info">🔥 Free Fire</div><label class="toggle-switch"><input type="checkbox" checked><span class="slider"></span></label></div>  
+    <div class="app-item"><div class="app-info">📸 Instagram</div><label class="toggle-switch"><input type="checkbox" checked><span class="slider"></span></label></div>  
+    <div class="app-item"><div class="app-info">🎵 TikTok</div><label class="toggle-switch"><input type="checkbox" checked><span class="slider"></span></label></div>  
+    <div class="app-item"><div class="app-info">👑 Clash Royale</div><label class="toggle-switch"><input type="checkbox"><span class="slider"></span></label></div>  
+</div>  
+
+<div id="goals-screen" class="screen">  
+    <div class="back-bar">  
+        <button class="back-btn" onclick="goMain()">← Volver</button>  
+        <h3>Metas y Trofeos</h3>  
+    </div>  
+
+    <div style="background: var(--item-bg); padding: 12px; border-radius: 12px; margin-bottom: 12px;">  
+        <div style="font-size: 12px; font-weight: bold; margin-bottom: 6px;">➕ Crear mi Propia Meta</div>  
+        <div style="display: flex; gap: 8px;">  
+            <input type="text" id="custom-goal-input" placeholder="Ej. Leer 10 páginas diarias" style="flex: 1; padding: 8px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-color); font-size: 12px;">  
+            <button class="btn-primary" style="width: auto; margin: 0; padding: 8px 12px;" onclick="addCustomGoal()">Añadir</button>  
+        </div>  
+    </div>  
+
+    <div class="section-title">Lista de Metas</div>  
+    <div id="goals-list-container"></div>  
+</div>  
+
+<div id="history-screen" class="screen">  
+    <div class="back-bar">  
+        <button class="back-btn" onclick="goMain()">← Volver</button>  
+        <h3>Historial de Uso</h3>  
+    </div>  
+
+    <div style="background: var(--item-bg); padding: 14px; border-radius: 14px; margin-bottom: 12px; text-align: center;">  
+        <div style="font-size: 12px; color: var(--subtext-color);">Tiempo Total de Pantalla Hoy</div>  
+        <div style="font-size: 30px; font-weight: bold; color: var(--accent-color); margin: 4px 0;">2h 45m</div>  
+        <div style="font-size: 11px; color: #4ade80;">↓ 25% menos que ayer (¡Buen trabajo!)</div>  
+    </div>  
+
+    <div class="section-title">Desglose por Aplicaciones</div>  
+
+    <div class="app-item" style="flex-direction: column; align-items: stretch;">  
+        <div style="display: flex; justify-content: space-between;"><span>🎵 TikTok</span><strong>1h 10m (42%)</strong></div>  
+        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 42%; background: #ef4444;"></div></div>  
+    </div>  
+    <div class="app-item" style="flex-direction: column; align-items: stretch;">  
+        <div style="display: flex; justify-content: space-between;"><span>🤖 Roblox</span><strong>50m (30%)</strong></div>  
+        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 30%; background: #f59e0b;"></div></div>  
+    </div>  
+    <div class="app-item" style="flex-direction: column; align-items: stretch;">  
+        <div style="display: flex; justify-content: space-between;"><span>📚 Smart Génesis</span><strong>35m (21%)</strong></div>  
+        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 21%; background: #10b981;"></div></div>  
+    </div>  
+</div>  
+
+<div id="study-screen" class="screen">  
+    <div class="back-bar">  
+        <button class="back-btn" onclick="goMain()">← Volver</button>  
+        <h3>Modo Estudio (IA Avanzada)</h3>  
+    </div>  
+
+    <div style="background: var(--item-bg); padding: 12px; border-radius: 12px; margin-bottom: 12px;">  
+        <label style="font-size: 12px; font-weight: bold; display: block; margin-bottom: 6px;">📸 Subir o Tomar Foto a Apuntes</label>  
+        <input type="file" accept="image/*" onchange="processImageNote(this)" style="font-size: 12px;">  
+        <div id="photo-status" style="font-size: 11px; color: var(--accent-color); margin-top: 6px;"></div>  
+    </div>  
+
+    <div class="section-title">Generador de Herramientas IA</div>  
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px;">  
+        <button class="btn-primary" style="font-size: 11px; padding: 8px 4px;" onclick="generateAICuestionario()">📝 Cuestionario</button>  
+        <button class="btn-primary" style="font-size: 11px; padding: 8px 4px;" onclick="generateAIMapa()">🗺️ Mapa</button>  
+        <button class="btn-primary" style="font-size: 11px; padding: 8px 4px;" onclick="generateAIResumen()">📄 Resumen</button>  
+    </div>  
+
+    <div class="section-title">Asistente IA Directo</div>  
+    <div class="chat-box" id="ai-chat-box">  
+        <div class="chat-msg bot">¡Hola! Soy tu asistente de Smart Génesis. Hazme preguntas como "¿Cuánto es 2 + 2?".</div>  
+    </div>  
+    <div style="display: flex; gap: 6px;">  
+        <input type="text" id="ai-input" placeholder="Pregunta algo..." style="flex:1; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--item-bg); color: var(--text-color); font-size: 12px;">  
+        <button class="btn-primary" style="width: auto; margin: 0; padding: 8px 12px;" onclick="sendAIMessage()">Enviar</button>  
+    </div>  
+</div>  
+
+<div id="learning-screen" class="screen">  
+    <div class="back-bar">  
+        <button class="back-btn" onclick="goMain()">← Volver</button>  
+        <h3>Centro de Aprendizaje</h3>  
+    </div>  
+
+    <div class="input-group">  
+        <label>Selecciona Área</label>  
+        <select id="learn-category" onchange="updateLearnCategory()">  
+            <option value="deporte">Deporte</option>  
+            <option value="artes">Artes Marciales</option>  
+            <option value="cocina">Cocina</option>  
+            <option value="academico">Académico</option>  
+        </select>  
+    </div>  
+    <div id="learn-content"></div>  
+</div>  
+
+<div id="tasks-screen" class="screen">  
+    <div class="back-bar">  
+        <button class="back-btn" onclick="goMain()">← Volver</button>  
+        <h3>Tareas de Profesores</h3>  
+    </div>  
+
+    <div style="background: var(--item-bg); padding: 10px; border-radius: 12px; margin-bottom: 12px; font-size: 11px;">  
+        <strong>💡 Recompensas y Canje:</strong><br>  
+        • Baja: <strong>25 pts</strong> | Normal: <strong>50 pts</strong> | Difícil: <strong>100 pts</strong><br>  
+        • 🔥 <strong>Bono Perfecto:</strong> +50 pts extra.<br>  
+        • 🪙 ¡Usa tus puntos para canjearlos por dinero o beneficios!  
+    </div>  
+
+    <div id="tasks-container"></div>  
+</div>  
+
+<div id="grades-screen" class="screen">  
+    <div class="back-bar">  
+        <button class="back-btn" onclick="goMain()">← Volver</button>  
+        <h3>Mis Calificaciones</h3>  
+    </div>  
+
+    <button class="btn-primary" style="margin-bottom: 12px; background: linear-gradient(90deg, #6366f1, #4f46e5);" onclick="toggleGradePhase()">  
+        🔄 Cambiar Modo de Notas (Alta / Baja)  
+    </button>  
+
+    <div id="grade-feedback-box" class="feedback-box"></div>  
+
+    <div style="background: var(--item-bg); padding: 10px 14px; border-radius: 12px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">  
+        <span>Promedio General:</span>  
+        <strong id="avg-display" style="font-size: 16px; color: var(--accent-color);">4.35 / 5.0 (43.5)</strong>  
+    </div>  
+
+    <div class="section-title">  
+        <span>Boletín de Materias (Editable)</span>  
+        <span style="font-size: 10px; color: var(--subtext-color);">Edita las notas abajo</span>  
+    </div>  
+
+    <div id="grades-list-container"></div>  
+
+    <div class="section-title" style="margin-top: 15px;">Enviar Queja o Reclamo de Nota</div>  
+    <div class="input-group">  
+        <textarea rows="3" placeholder="Escribe tu consulta respetuosa al profesor..."></textarea>  
+    </div>  
+    <button class="btn-primary" onclick="alert('✉️ Carta de reclamo enviada formalmente.')">Enviar Carta al Profesor</button>  
+</div>  
+
+<div id="schedule-screen" class="screen">  
+    <div class="back-bar">  
+        <button class="back-btn" onclick="goMain()">← Volver</button>  
+        <h3>Horario Escolar (7:15 AM - 2:15 PM)</h3>  
+    </div>  
+
+    <div style="font-size: 12px; color: var(--subtext-color); margin-bottom: 10px;">Lunes a Viernes - Jornada Matutina / Completa</div>  
+      
+    <div class="app-item"><div><strong>07:15 AM - 08:00 AM</strong><div style="font-size: 11px; color: var(--accent-color);">Matemática (Prof. Martínez)</div></div><span>📐</span></div>  
+    <div class="app-item"><div><strong>08:00 AM - 08:45 AM</strong><div style="font-size: 11px; color: var(--accent-color);">Física (Prof. Gómez)</div></div><span>⚡</span></div>  
+    <div class="app-item"><div><strong>08:45 AM - 09:30 AM</strong><div style="font-size: 11px; color: var(--accent-color);">Química (Prof. Vega)</div></div><span>🧪</span></div>  
+    <div class="app-item" style="background: rgba(245,158,11,0.15); border: 1px solid #f59e0b;"><div><strong>09:30 AM - 10:00 AM</strong><div style="font-size: 11px; color: #fbbf24;">Receso Escolar / Merienda</div></div><span>🥪</span></div>  
+    <div class="app-item"><div><strong>10:00 AM - 10:45 AM</strong><div style="font-size: 11px; color: var(--accent-color);">Biología (Prof. Silva)</div></div><span>🧬</span></div>  
+    <div class="app-item"><div><strong>10:45 AM - 11:30 AM</strong><div style="font-size: 11px; color: var(--accent-color);">Español (Prof. Morales)</div></div><span>📖</span></div>  
+    <div class="app-item"><div><strong>11:30 AM - 12:15 PM</strong><div style="font-size: 11px; color: var(--accent-color);">Inglés (Prof. Smith)</div></div><span>🇬🇧</span></div>  
+    <div class="app-item" style="background: rgba(239,68,68,0.15); border: 1px solid #ef4444;"><div><strong>12:15 PM - 01:00 PM</strong><div style="font-size: 11px; color: #f87171;">Almuerzo General</div></div><span>🍲</span></div>  
+    <div class="app-item"><div><strong>01:00 PM - 01:45 PM</strong><div style="font-size: 11px; color: var(--accent-color);">Informática (Prof. Rios)</div></div><span>💻</span></div>  
+    <div class="app-item"><div><strong>01:45 PM - 02:15 PM</strong><div style="font-size: 11px; color: var(--accent-color);">Educación Física / Deportes</div></div><span>⚽</span></div>  
+</div>  
+
+<div id="food-screen" class="screen">  
+    <div class="back-bar">  
+        <button class="back-btn" onclick="goMain()">← Volver</button>  
+        <h3>Comidas de la Semana & Inspector</h3>  
+    </div>  
+
+    <div style="background: var(--item-bg); padding: 12px; border-radius: 12px; margin-bottom: 12px;">  
+        <div style="font-size: 12px; font-weight: bold; margin-bottom: 6px;">🔍 Inspector de Alimentos (Nutrición)</div>  
+        <div style="display: flex; gap: 8px;">  
+            <input type="text" id="food-inspect-input" placeholder="Ej. Hamburguesa, Pollo con brócoli..." style="flex: 1; padding: 8px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--card-bg); color: var(--text-color); font-size: 12px;">  
+            <button class="btn-primary" style="width: auto; margin: 0; padding: 8px 12px;" onclick="inspectFood()">Inspeccionar</button>  
+        </div>  
+        <div id="food-result" style="font-size: 12px; margin-top: 8px; color: var(--accent-color);"></div>  
+    </div>  
+
+    <div class="section-title">Menú Saludable Semanal (Rico en Proteínas y Minerales)</div>  
+    <div class="app-item"><div><strong>Lunes:</strong> Pechuga de pollo a la plancha, quinua y brócoli al vapor</div><div style="font-size: 11px; color: #4ade80;">Proteínas: 35g | Hierro/Calcio</div></div>  
+    <div class="app-item"><div><strong>Martes:</strong> Salmón horneado con puré de camote y espinacas</div><div style="font-size: 11px; color: #4ade80;">Proteínas: 30g | Omega-3 / Magnesio</div></div>  
+    <div class="app-item"><div><strong>Miércoles:</strong> Lentejas guisadas con vegetales y arroz integral</div><div style="font-size: 11px; color: #4ade80;">Proteínas: 24g | Hierro / Zinc</div></div>  
+    <div class="app-item"><div><strong>Jueves:</strong> Carne magra en tiras salteadas con pimientos y aguacate</div><div style="font-size: 11px; color: #4ade80;">Proteínas: 32g | Potasio / Proteína</div></div>  
+    <div class="app-item"><div><strong>Viernes:</strong> Pescado blanco al horno con ensalada fresca de garbanzos</div><div style="font-size: 11px; color: #4ade80;">Proteínas: 28g | Fósforo / Vitaminas</div></div>  
+</div>  
+
+<div id="teachers-screen" class="screen">  
+    <div class="back-bar">  
+        <button class="back-btn" onclick="goMain()">← Volver</button>  
+        <h3>Escribir a Profesor</h3>  
+    </div>  
+
+    <div class="input-group">  
+        <label>Selecciona Profesor y Estado</label>  
+        <select id="teacher-select">  
+            <option>Prof. Martínez (Matemática) - [En línea 🟢]</option>  
+            <option>Prof. Gómez (Física) - [Desconectado 🔴]</option>  
+            <option>Prof. Vega (Química) - [En línea 🟢]</option>  
+            <option>Prof. Silva (Biología) - [Desconectado 🔴]</option>  
+            <option>Prof. Morales (Español) - [En línea 🟢]</option>  
+            <option>Prof. Smith (Inglés) - [Desconectado 🔴]</option>  
+            <option>Prof. Rios (Informática) - [En línea 🟢]</option>  
+            <option>Prof. Ortega (Historia) - [Desconectado 🔴]</option>  
+            <option>Prof. Blanco (Geografía) - [En línea 🟢]</option>  
+            <option>Prof. Castillo (Arte) - [Desconectado 🔴]</option>  
+        </select>  
+    </div>  
+    <div class="input-group">  
+        <textarea rows="4" placeholder="Escribe tu consulta..."></textarea>  
+    </div>  
+    <button class="btn-primary" onclick="sendTeacherMsg()">Enviar Mensaje</button>  
+</div>  
+
+<div id="redeem-screen" class="screen">  
+    <div class="back-bar">  
+        <button class="back-btn" onclick="goMain()">← Volver</button>  
+        <h3>Tienda de Recompensas</h3>  
+    </div>  
+
+    <div id="redeem-msg-box" class="feedback-box" style="display: none;"></div>  
+
+    <div class="reward-card">  
+        <div><strong>Punto Extra en Examen</strong><div style="font-size: 11px; color: var(--subtext-color);">Costo: 1,000 pts</div></div>  
+        <button class="btn-primary" style="width: auto; padding: 6px 10px; margin: 0;" onclick="redeemPrize(1000)">Canjear</button>  
+    </div>  
+    <div class="reward-card">  
+        <div><strong>Balón de Fútbol Profesional</strong><div style="font-size: 11px; color: var(--subtext-color);">Costo: 3,500 pts</div></div>  
+        <button class="btn-primary" style="width: auto; padding: 6px 10px; margin: 0;" onclick="redeemPrize(3500)">Canjear</button>  
+    </div>  
+    <div class="reward-card">  
+        <div><strong>Laptop Gamer / PC Gamer</strong><div style="font-size: 11px; color: var(--subtext-color);">Costo: 50,000 pts</div></div>  
+        <button class="btn-primary" style="width: auto; padding: 6px 10px; margin: 0;" onclick="redeemPrize(50000)">Canjear</button>  
+    </div>  
+    <div class="reward-card">  
+        <div><strong>PlayStation 5 / Xbox</strong><div style="font-size: 11px; color: var(--subtext-color);">Costo: 80,000 pts</div></div>  
+        <button class="btn-primary" style="width: auto; padding: 6px 10px; margin: 0;" onclick="redeemPrize(80000)">Canjear</button>  
+    </div>  
+</div>  
+
+<div id="settings-screen" class="screen">  
+    <div class="back-bar">  
+        <button class="back-btn" onclick="goMain()">← Volver</button>  
+        <h3 id="txt-set-title">Ajustes y Configuración</h3>  
+    </div>  
+
+    <div class="app-item">  
+        <span>🎨 Modo Oscuro / Claro</span>  
+        <label class="toggle-switch">  
+            <input type="checkbox" id="theme-toggle" onchange="toggleTheme()">  
+            <span class="slider"></span>  
+        </label>  
+    </div>  
+
+    <div class="app-item">  
+        <span>🌐 Idioma / Language</span>  
+        <select id="lang-select" onchange="changeLanguage()" style="padding: 4px; border-radius: 6px; font-size: 12px;">  
+            <option value="es">Español</option>  
+            <option value="en">English</option>  
+        </select>  
+    </div>  
+
+    <div class="section-title">Soporte y Comentarios</div>  
+    <div class="input-group">  
+        <label>Informar un Error o Falla</label>  
+        <textarea id="error-report-text" rows="3" placeholder="Describe el problema encontrado..."></textarea>  
+    </div>  
+    <button class="btn-primary" onclick="submitErrorReport()">Enviar Reporte de Error</button>  
+</div>  
+
+<div id="sos-screen" class="screen sos-active">  
+    <div style="text-align: center; color: #fff; margin-top: 20px;">  
+        <div style="font-size: 50px;">🚨</div>  
+        <h2>¡MODO ALERTA SOS ACTIVADO!</h2>  
+        <p style="font-size: 13px; margin-top: 6px;">Se ha notificado tu ubicación de emergencia a tus padres.</p>  
+
+        <div style="background: rgba(0,0,0,0.6); padding: 15px; border-radius: 16px; margin: 20px 0; border: 1px solid #ff4d4d;">  
+            <div style="font-size: 12px; color: #ffcccc;">Llamada de Emergencia Simulada:</div>  
+            <div style="font-size: 18px; font-weight: bold; margin-top: 4px;" id="call-status">📞 Conectando con Mamá/Papá...</div>  
+        </div>  
+
+        <div class="section-title" style="color: #fff;">Contactos Rápidos de Emergencia</div>  
+        <button class="btn-primary" style="background: #22c55e; margin-bottom: 8px;" onclick="callEmergency('Padre / Madre')">📞 Llamar a Papá/Mamá</button>  
+        <button class="btn-primary" style="background: #3b82f6; margin-bottom: 8px;" onclick="callEmergency('Policía (911)')">👮 Llamar a la Policía (911)</button>  
+        <button class="btn-primary" style="background: #f97316; margin-bottom: 8px;" onclick="callEmergency('Ambulancia (103)')">🚑 Llamar a Ambulancia (103)</button>  
+        <button class="btn-primary" style="background: #a855f7; margin-bottom: 15px;" onclick="callEmergency('Profesor Tutor')">👨‍🏫 Llamar al Profesor Tutor</button>  
+
+        <button class="btn-primary" style="background: #475569;" onclick="cancelSOS()">Desactivar Alerta SOS</button>  
+    </div>  
+</div>  
+
+<div id="parental-modal" class="modal">  
+    <div class="modal-content">  
+        <h3 style="color: var(--accent-color); margin-bottom: 10px;">👨‍👩‍👧 Modo Parental</h3>  
+        <p style="font-size: 12px; color: var(--subtext-color); margin-bottom: 15px;">Ingresa la clave parental (Solo habilitado para estudiantes de Primaria).</p>  
+
+        <div class="input-group">  
+            <input type="password" id="parental-pass" placeholder="Clave (12345)">  
+        </div>  
+
+        <button class="btn-primary" onclick="checkParental()">Acceder</button>  
+        <button class="btn-primary" style="background: #475569; margin-top: 8px;" onclick="closeParentalModal()">Cancelar</button>  
+    </div>  
+</div>
+
+</div>  <script>  
+    const USER_CORRECT = "Luiscabezag";  
+    const PASS_CORRECT = "luis12345";  
+    const PARENTAL_PASS = "12345";  
+  
+    let points = 450;  
+    let trophies = 3;  
+    let userGender = "hombre";  
+    let isPrimaria = false;  
+  
+    let lastBadRedeemIndex = -1;  
+    let lastGradeIndex = -1;  
+    let currentGradePhase = "high";  
+  
+    let subjectsHigh = [  
+        { name: "Matemática", grade: 4.8 },  
+        { name: "Física", grade: 4.5 },  
+        { name: "Química", grade: 4.2 },  
+        { name: "Biología", grade: 4.6 },  
+        { name: "Español", grade: 4.3 },  
+        { name: "Inglés", grade: 4.0 },  
+        { name: "Informática", grade: 5.0 },  
+        { name: "Historia de Panamá", grade: 4.2 },  
+        { name: "Geografía", grade: 4.1 },  
+        { name: "Expresión Artística", grade: 4.9 }  
+    ];  
+  
+    let subjectsLow = [  
+        { name: "Matemática", grade: 2.2 },  
+        { name: "Física", grade: 2.5 },  
+        { name: "Química", grade: 2.8 },  
+        { name: "Biología", grade: 2.4 },  
+        { name: "Español", grade: 2.6 },  
+        { name: "Inglés", grade: 2.1 },  
+        { name: "Informática", grade: 2.9 },  
+        { name: "Historia de Panamá", grade: 2.0 },  
+        { name: "Geografía", grade: 2.3 },  
+        { name: "Expresión Artística", grade: 2.7 }  
+    ];  
+  
+    let tasksList = [  
+        { id: 1, title: "Guía de Funciones Cuadráticas", subject: "Matemática", teacher: "Prof. Martínez", diff: "diff-hard", diffText: "Difícil (100 pts)", pts: 100, done: false },  
+        { id: 2, title: "Laboratorio de Vectores y Movimiento", subject: "Física", teacher: "Prof. Gómez", diff: "diff-medium", diffText: "Normal (50 pts)", pts: 50, done: false },  
+        { id: 3, title: "Resumen de Tabla Periódica", subject: "Química", teacher: "Prof. Vega", diff: "diff-easy", diffText: "Baja (25 pts)", pts: 25, done: false },  
+        { id: 4, title: "Célula Eucariota y Procariota", subject: "Biología", teacher: "Prof. Silva", diff: "diff-medium", diffText: "Normal (50 pts)", pts: 50, done: false },  
+        { id: 5, title: "Análisis Literario: Don Quijote", subject: "Español", teacher: "Prof. Morales", diff: "diff-hard", diffText: "Difícil (100 pts)", pts: 100, done: false },  
+        { id: 6, title: "Redacción: My Daily Routine", subject: "Inglés", teacher: "Prof. Smith", diff: "diff-easy", diffText: "Baja (25 pts)", pts: 25, done: false },  
+        { id: 7, title: "Algoritmos y Diagramas de Flujo", subject: "Informática", teacher: "Prof. Rios", diff: "diff-hard", diffText: "Difícil (100 pts)", pts: 100, done: false },  
+        { id: 8, title: "Línea de Tiempo Época Republicana", subject: "Historia", teacher: "Prof. Ortega", diff: "diff-medium", diffText: "Normal (50 pts)", pts: 50, done: false },  
+        { id: 9, title: "Mapa de Relieve de Panamá", subject: "Geografía", teacher: "Prof. Blanco", diff: "diff-easy", diffText: "Baja (25 pts)", pts: 25, done: false },  
+        { id: 10, title: "Dibujo Término de Color y Sombra", subject: "Expresión Artística", teacher: "Prof. Castillo", diff: "diff-medium", diffText: "Normal (50 pts)", pts: 50, done: false }  
+    ];  
+  
+    const badRedeemPhrases = [  
+        "Ponte a estudiar vago de porquería.",  
+        "Que tu mamá no crió una basura.",  
+        "Tu mamá se avergüenza de tener un hijo como tú si sigues perdiendo el tiempo.",  
+        "Abre un libro y deja la flojera, no vas a llegar a nada siendo un vago.",  
+        "No hay premios para mediocres. ¡Ponte a estudiar!",  
+        "Deja el teléfono y demuestra que sirves para algo en los estudios.",  
+        "Mira nada más al fracasado pidiendo premios sin dar palo al agua.",  
+        "¿Premios para ti? Con esa mentalidad de holgazán solo mereces cero.",  
+        "Qué decepción para tus padres verte gastar el tiempo en tonterías.",  
+        "Levántate de esa silla y ponte a producir algo útil en vez de llorar por puntos.",  
+        "El único récord que rompes es el de la pereza absoluta.",  
+        "Si la vagancia diera dinero, ya serías millonario, inútil."  
+    ];  
+  
+    const maleLowGradePhrases = [  
+        "Tu promedio da vergüenza. Ponte las pilas y estudia vago de porquería.",  
+        "Que tu mamá no crió una basura, agarra los libros y levanta esas notas.",  
+        "Tu mamá se avergüenza de tener un hijo como tú con esas notas tan bajas.",  
+        "Con esas calificaciones no vas a ningún lado. ¡Deja la flojera y ponte a estudiar!",  
+        "Deja de perder el tiempo en boberías y demuestra que eres capaz de superarte.",  
+        "Bienvenido, pedazo de basura, mira cómo tienes ese boletín todo destruido.",  
+        "¿Cómo está el fracasado de su mamá viendo esas notas por el suelo?",  
+        "Mira quién vino, la niña de papá fracasado llorando por sus calificaciones.",  
+        "Das pena con ese promedio de 2 punto algo, levántate inepto.",  
+        "Un verdadero hombre saca la cara por su familia, no da vergüenza con notas rojas.",  
+        "Eres la burla del salón con ese desempeño tan mediocre.",  
+        "Despierta de una vez, estás arruinando tu futuro por andar de flojo.",  
+        "Hasta un niño de primaria tiene más disciplina que tú.",  
+        "Menos pantalla y más libros si no quieres terminar barriendo calles.",  
+        "Tus padres trabajan duro para que tú seas un holgazán con notas rojas."  
+    ];  
+  
+    const maleHighGradePhrases = [  
+        "¡Te felicito campeón, eso es lo que eres, un campeón!",  
+        "¡Esa es la actitud de un verdadero crack, sigue así!",  
+        "¡Demostraste tu disciplina y capacidad! Eres un campeón absoluto.",  
+        "¡Excelente desempeño, hermano! Sigue demostrando de qué estás hecho.",  
+        "¡Impresionante nivel académico! Sigue dominando todas tus materias.",  
+        "¡Orgullo total para tu familia, vas directo al éxito!"  
+    ];  
+  
+    const femaleLowGradePhrases = [  
+        "Tú puedes lograr todo lo que te propongas si te enfocas un poco más, campeona. 🌸",  
+        "Un tropezón no es caída, eres una niña muy inteligente y vas a mejorar. ✨",  
+        "Ánimo campeona, sabemos del gran potencial que tienes guardado. 💕",  
+        "Sigue intentándolo con fuerza, eres capaz de alcanzar cualquier meta. 🌟",  
+        "No te desanimes, princesa, levanta esas notas con orgullo y fuerza.",  
+        "Tu inteligencia es enorme, solo falta un poco más de dedicación, tú puedes."  
+    ];  
+  
+    const femaleHighGradePhrases = [  
+        "¡Lo lograste campeona! Eres una estrella brillante que ilumina todo. ✨💖",  
+        "¡Orgullo total, eres súper inteligente y capaz de todo lo que te propongas! 💕👑",  
+        "¡Excelente promedio, felicidades campeona, sigue cosechando triunfos! 🥰🌸",  
+        "¡Eres un ejemplo de dedicación y esfuerzo, felicidades campeona! 🌟💖",  
+        "¡Brillas con luz propia en cada materia, sigue adelante reina!"  
+    ];  
+  
+    let goalsList = [  
+        { text: "1. Ser mejor que Luis Cabeza 🌟", blocked: true },  
+        { text: "2. Ser mejor que Edison Gil 🚀", blocked: true },  
+        { text: "3. Dormir a las 10:00 PM sin celular 😴", blocked: false },  
+        { text: "4. Estudiar 3 horas seguidas 📖", blocked: false },  
+        { text: "5. Cero celular durante las comidas 🍽️", blocked: false },  
+        { text: "6. Leer 15 páginas de un libro diario 📚", blocked: false },  
+        { text: "7. Sacar 5.0 en el próximo examen de Matemática 📐", blocked: false },  
+        { text: "8. Practicar 30 minutos de ejercicio físico 🏋️", blocked: false },  
+        { text: "9. Entregar todas las tareas con 1 día de anticipación 📝", blocked: false },  
+        { text: "10. Aprender 10 palabras nuevas en inglés cada día 🇬🇧", blocked: false }  
+    ];  
+  
+    function login() {  
+        const u = document.getElementById('username').value.trim();  
+        const p = document.getElementById('password').value.trim();  
+        userGender = document.getElementById('user-gender').value;  
+  
+        if (u === USER_CORRECT && p === PASS_CORRECT) {  
+            document.getElementById('login-screen').classList.remove('active');  
+            document.getElementById('main-screen').classList.add('active');  
+            renderGoals();  
+            renderGrades();  
+            renderTasks();  
+        } else {  
+            document.getElementById('login-error').style.display = 'block';  
+        }  
+    }  
+  
+    function renderGrades() {  
+        const container = document.getElementById('grades-list-container');  
+        container.innerHTML = "";  
+  
+        let currentArray = (currentGradePhase === "high") ? subjectsHigh : subjectsLow;  
+        let sum = 0;  
+  
+        currentArray.forEach((sub, index) => {  
+            sum += parseFloat(sub.grade);  
+            const item = document.createElement('div');  
+            item.className = 'app-item';  
+  
+            const isHigh = sub.grade >= 3.0;  
+            const colorStyle = isHigh ? '#4ade80' : '#f87171';  
+  
+            item.innerHTML = `  
+                <div>  
+                    <strong>${sub.name}</strong>  
+                </div>  
+                <div style="display: flex; align-items: center; gap: 6px;">  
+                    <input type="number" step="0.1" min="1.0" max="5.0" class="grade-input" value="${sub.grade.toFixed(1)}" onchange="updateGrade(${index}, this.value)" style="color: ${colorStyle}">  
+                    <span style="font-size: 11px; color: var(--subtext-color);">/ 5.0 (${(sub.grade * 10).toFixed(0)})</span>  
+                </div>  
+            `;  
+            container.appendChild(item);  
+        });  
+  
+        let avg = sum / currentArray.length;  
+        let avg100 = (avg * 10).toFixed(1);  
+        document.getElementById('avg-display').innerText = `${avg.toFixed(2)} / 5.0 (${avg100})`;  
+  
+        const phoneContainer = document.getElementById('phone-container');  
+        if (avg < 3.0) {  
+            phoneContainer.classList.add('danger-red-mode');  
+        } else {  
+            phoneContainer.classList.remove('danger-red-mode');  
+        }  
+  
+        evaluateGradesFeedback(avg);  
+    }  
+  
+    function updateGrade(index, val) {  
+        let num = parseFloat(val);  
+        if (isNaN(num) || num < 1.0) num = 1.0;  
+        if (num > 5.0) num = 5.0;  
+  
+        if (currentGradePhase === "high") {  
+            subjectsHigh[index].grade = num;  
+        } else {  
+            subjectsLow[index].grade = num;  
+        }  
+        renderGrades();  
+    }  
+  
+    function toggleGradePhase() {  
+        currentGradePhase = (currentGradePhase === "high") ? "low" : "high";  
+        renderGrades();  
+    }  
+  
+    function evaluateGradesFeedback(average) {  
+        const feedbackBox = document.getElementById('grade-feedback-box');  
+        let phrasesArray = [];  
+  
+        if (userGender === "hombre") {  
+            phrasesArray = average < 3.0 ? maleLowGradePhrases : maleHighGradePhrases;  
+        } else {  
+            phrasesArray = average < 3.0 ? femaleLowGradePhrases : femaleHighGradePhrases;  
+        }  
+        feedbackBox.className = average < 3.0 ? "feedback-box" : "feedback-box positive";  
+  
+        let randomIndex;  
+        do {  
+            randomIndex = Math.floor(Math.random() * phrasesArray.length);  
+        } while (randomIndex === lastGradeIndex && phrasesArray.length > 1);  
+  
+        lastGradeIndex = randomIndex;  
+        feedbackBox.innerText = phrasesArray[randomIndex];  
+    }  
+  
+    function renderTasks() {  
+        const container = document.getElementById('tasks-container');  
+        container.innerHTML = "";  
+  
+        tasksList.forEach((task) => {  
+            const item = document.createElement('div');  
+            item.className = 'app-item';  
+            item.style.flexDirection = 'column';  
+            item.style.alignItems = 'stretch';  
+            item.style.gap = '6px';  
+  
+            if (task.done) {  
+                item.innerHTML = `  
+                    <div style="display: flex; justify-content: space-between; align-items: center;">  
+                        <div>  
+                            <strong>${task.title}</strong>  
+                            <div style="font-size: 11px; color: var(--subtext-color);">${task.subject} • ${task.teacher}</div>  
+                        </div>  
+                        <span class="badge-diff diff-easy">✅ Entregada</span>  
+                    </div>  
+                    <div style="display: flex; gap: 6px; margin-top: 4px;">  
+                        <button class="btn-primary" style="margin: 0; padding: 6px 8px; font-size: 11px; background: #f59e0b;" onclick="cashOutTaskPoints(${task.pts})">🪙 Canjear Puntos (+${task.pts} pts)</button>  
+                    </div>  
+                `;  
+            } else {  
+                item.innerHTML = `  
+                    <div style="display: flex; justify-content: space-between; align-items: center;">  
+                        <div>  
+                            <strong>${task.title}</strong>  
+                            <div style="font-size: 11px; color: var(--subtext-color);">${task.subject} • ${task.teacher}</div>  
+                        </div>  
+                        <span class="badge-diff ${task.diff}">${task.diffText}</span>  
+                    </div>  
+                    <div style="display: flex; gap: 6px; margin-top: 4px;">  
+                        <button class="btn-primary" style="margin: 0; padding: 6px 8px; font-size: 11px; flex: 1;" onclick="submitTask(${task.id}, false)">Entregar Normal (+${task.pts} pts)</button>  
+                        <button class="btn-primary" style="margin: 0; padding: 6px 8px; font-size: 11px; flex: 1; background: linear-gradient(90deg, #f59e0b, #d97706);" onclick="submitTask(${task.id}, true)">🔥 Trabajo Perfecto (+${task.pts + 50} pts)</button>  
+                    </div>  
+                `;  
+            }  
+            container.appendChild(item);  
+        });  
+    }  
+  
+    function submitTask(id, isPerfect) {  
+        let task = tasksList.find(t => t.id === id);  
+        if (task && !task.done) {  
+            task.done = true;  
+            let earned = task.pts + (isPerfect ? 50 : 0);  
+            points += earned;  
+            document.getElementById('points-count').innerText = points;  
+            renderTasks();  
+        }  
+    }  
+  
+    function cashOutTaskPoints(ptsVal) {  
+        alert(`🪙 ¡Has canjeado tus ${ptsVal} puntos acumulados con éxito!`);  
+    }  
+  
+    function inspectFood() {  
+        const input = document.getElementById('food-inspect-input').value.trim().toLowerCase();  
+        const resBox = document.getElementById('food-result');  
+        if (!input) {  
+            resBox.innerText = "⚠️ Escribe un alimento o plato para inspeccionar.";  
+            return;  
+        }  
+  
+        if (["hamburguesa", "pizza", "frituras", "soda", "pastel"].some(item => input.includes(item))) {  
+            resBox.innerHTML = "❌ <strong style='color: #f87171;'>Alimento No Saludable (Chatarra):</strong> Alto en grasas y azúcares.";  
+        } else {  
+            resBox.innerHTML = "✅ <strong style='color: #4ade80;'>¡Alimento Saludable!</strong> Excelente aporte nutricional y energético.";  
+        }  
+    }  
+  
+    function renderGoals() {  
+        const container = document.getElementById('goals-list-container');  
+        container.innerHTML = "";  
+  
+        goalsList.forEach((goal) => {  
+            const item = document.createElement('div');  
+            item.className = 'app-item';  
+  
+            if (goal.blocked) {  
+                item.innerHTML = `  
+                    <div style="font-size: 12px; flex: 1; padding-right: 8px;">  
+                        <strong style="color: #f87171;">${goal.text}</strong>  
+                        <div style="font-size: 10px; color: #fca5a5;">⚠️ Meta restringida permanente</div>  
+                    </div>  
+                    <button class="btn-primary btn-disabled" style="width: auto; padding: 6px 10px; margin: 0; font-size: 11px;" disabled>❌ Inalcanzable</button>  
+                `;  
+            } else {  
+                item.innerHTML = `  
+                    <div style="font-size: 12px; flex: 1; padding-right: 8px;">  
+                        <strong>${goal.text}</strong>  
+                        <div style="font-size: 10px; color: var(--subtext-color);">Recompensa: 🏆 1 Trofeo + 50 pts</div>  
+                    </div>  
+                    <button class="btn-primary" style="width: auto; padding: 6px 10px; margin: 0; font-size: 11px;" onclick="claimGoal(this)">Completar</button>  
+                `;  
+            }  
+            container.appendChild(item);  
+        });  
+    }  
+  
+    function addCustomGoal() {  
+        const input = document.getElementById('custom-goal-input');  
+        const val = input.value.trim();  
+        if(val) {  
+            goalsList.push({ text: (goalsList.length + 1) + ". " + val + " ✨", blocked: false });  
+            input.value = "";  
+            renderGoals();  
+        }  
+    }  
+  
+    function claimGoal(btn) {  
+        trophies++;  
+        points += 50;  
+        document.getElementById('points-count').innerText = points;  
+        btn.disabled = true;  
+        btn.innerText = "¡Logrado! 🏆";  
+        btn.classList.add('btn-disabled');  
+    }  
+  
+    function redeemPrize(cost) {  
+        const msgBox = document.getElementById('redeem-msg-box');  
+        msgBox.style.display = "block";  
+  
+        if (points >= cost) {  
+            points -= cost;  
+            document.getElementById('points-count').innerText = points;  
+            msgBox.className = "feedback-box positive";  
+            msgBox.innerText = "🎁 ¡Felicidades! Premio canjeado con éxito.";  
+        } else {  
+            msgBox.className = "feedback-box";  
+            let randomIndex;  
+            do {  
+                randomIndex = Math.floor(Math.random() * badRedeemPhrases.length);  
+            } while (randomIndex === lastBadRedeemIndex && badRedeemPhrases.length > 1);  
+  
+            lastBadRedeemIndex = randomIndex;  
+            msgBox.innerText = "❌ " + badRedeemPhrases[randomIndex];  
+        }  
+    }  
+  
+    function openScreen(screenId) {  
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));  
+        document.getElementById(screenId).classList.add('active');  
+        if(screenId === 'learning-screen') updateLearnCategory();  
+    }  
+  
+    function goMain() { openScreen('main-screen'); }  
+  
+    let timerInterval = null;  
+    let timerSeconds = 4 * 3600;  
+  
+    function updateTimerDisplay() {  
+        let hrs = Math.floor(timerSeconds / 3600);  
+        let mins = Math.floor((timerSeconds % 3600) / 60);  
+        let secs = timerSeconds % 60;  
+        document.getElementById('timer-display').innerText =   
+            String(hrs).padStart(2, '0') + ":" +   
+            String(mins).padStart(2, '0') + ":" +   
+            String(secs).padStart(2, '0');  
+    }  
+  
+    function toggleTimer() {  
+        if (timerInterval) {  
+            clearInterval(timerInterval);  
+            timerInterval = null;  
+        } else {  
+            timerInterval = setInterval(() => {  
+                if(timerSeconds > 0) {  
+                    timerSeconds--;  
+                    updateTimerDisplay();  
+                } else {  
+                    clearInterval(timerInterval);  
+                    timerInterval = null;  
+                }  
+            }, 1000);  
+        }  
+    }  
+  
+    function resetTimer() {  
+        if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }  
+        const hrs = parseInt(document.getElementById('lock-hours').value);  
+        timerSeconds = hrs * 3600;  
+        updateTimerDisplay();  
+    }  
+  
+    function processImageNote(input) {  
+        if(input.files && input.files[0]) {  
+            document.getElementById('photo-status').innerText = "✅ Apunte " + input.files[0].name + " procesado con éxito.";  
+        }  
+    }  
+  
+    function generateAICuestionario() { alert("📝 Cuestionario IA Generado con éxito."); }  
+    function generateAIMapa() { alert("🗺️ Mapa Conceptual Generado con éxito."); }  
+    function generateAIResumen() { alert("📄 Resumen de IA Generado con éxito."); }  
+  
+    function sendAIMessage() {  
+        const input = document.getElementById('ai-input');  
+        const q = input.value.trim();  
+        if(!q) return;  
+  
+        const box = document.getElementById('ai-chat-box');  
+        const userMsg = document.createElement('div');  
+        userMsg.className = 'chat-msg user';  
+        userMsg.innerText = q;  
+        box.appendChild(userMsg);  
+        input.value = "";  
+  
+        setTimeout(() => {  
+            const botMsg = document.createElement('div');  
+            botMsg.className = 'chat-msg bot';  
+            botMsg.innerText = "Respuesta: Aplica los principios teóricos vistos en clases para resolverlo.";  
+            box.appendChild(botMsg);  
+            box.scrollTop = box.scrollHeight;  
+        }, 500);  
+    }  
+  
+    function sendTeacherMsg() {  
+        alert("💬 Mensaje enviado con éxito al profesor.");  
+    }  
+  
+    function triggerSOSAlert() {  
+        openScreen('sos-screen');  
+        setTimeout(() => {  
+            document.getElementById('call-status').innerText = "📞 Papá/Mamá respondiendo: '¡Recibí tu alerta, voy en camino!'";  
+        }, 3000);  
+    }  
+  
+    function cancelSOS() {  
+        document.getElementById('call-status').innerText = "📞 Conectando con Mamá/Papá...";  
+        goMain();  
+    }  
+  
+    function callEmergency(contact) { alert("📞 Llamando a " + contact + "..."); }  
+  
+    function toggleTheme() {  
+        const isLight = document.getElementById('theme-toggle').checked;  
+        if(isLight) {  
+            document.getElementById('phone-container').classList.add('light-theme');  
+        } else {  
+            document.getElementById('phone-container').classList.remove('light-theme');  
+        }  
+    }  
+  
+    function changeLanguage() {  
+        const lang = document.getElementById('lang-select').value;  
+        if(lang === 'en') {  
+            document.getElementById('txt-sub').innerText = "Digital Wellbeing & Smart Control";  
+            document.getElementById('lbl-user').innerText = "Username";  
+            document.getElementById('lbl-pass').innerText = "Password";  
+            document.getElementById('btn-login').innerText = "Log In";  
+            document.getElementById('txt-mod-title').innerText = "Main Modules";  
+        } else {  
+            document.getElementById('txt-sub').innerText = "Bienestar Digital y Control Inteligente";  
+            document.getElementById('lbl-user').innerText = "Usuario";  
+            document.getElementById('lbl-pass').innerText = "Contraseña";  
+            document.getElementById('btn-login').innerText = "Iniciar Sesión";  
+            document.getElementById('txt-mod-title').innerText = "Módulos Principales";  
+        }  
+    }  
+  
+    function submitErrorReport() {  
+        const txt = document.getElementById('error-report-text').value;  
+        if(txt) {  
+            alert("✅ ¡Gracias! Tu reporte ha sido enviado.");  
+            document.getElementById('error-report-text').value = "";  
+        } else {  
+            alert("⚠️ Por favor escribe el detalle del error.");  
+        }  
+    }  
+  
+    function openParentalModal() { document.getElementById('parental-modal').style.display = 'flex'; }  
+    function closeParentalModal() { document.getElementById('parental-modal').style.display = 'none'; }  
+  
+    function checkParental() {  
+        const pass = document.getElementById('parental-pass').value;  
+        if (pass === PARENTAL_PASS) {  
+            alert('✅ Control Parental Total Activado.');  
+            closeParentalModal();  
+        } else {  
+            alert('❌ Clave parental incorrecta.');  
+        }  
+    }  
+  
+    function updateLearnCategory() {  
+        const cat = document.getElementById('learn-category').value;  
+        const container = document.getElementById('learn-content');  
+  
+        if (cat === 'deporte') {  
+            container.innerHTML = `<div class="app-item">⚽ Fútbol (Tácticas)</div><div class="app-item">⚾ Béisbol (Entrenamiento)</div>`;  
+        } else if (cat === 'artes') {  
+            container.innerHTML = `<div class="app-item">🥋 Taekwondo / Karate</div><div class="app-item">🥊 Boxeo Básico</div>`;  
+        } else if (cat === 'cocina') {  
+            container.innerHTML = `<div class="app-item">🍲 Recetas Caseras</div><div class="app-item">🍰 Postres Fáciles</div>`;  
+        } else if (cat === 'academico') {  
+            container.innerHTML = `<div class="app-item">📐 Matemática y Física</div><div class="app-item">🧪 Ciencias e Inglés</div>`;  
+        }  
+    }  
+  
+    updateTimerDisplay();  
+</script>  </body>  
+</html>  
